@@ -1,0 +1,14 @@
+import nltk
+nltk.download('stopwords')
+nltk.download('punkt_tab')
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+text = "How to remove stop words with NLTK library in Python"
+print("Text:",text)
+tokens=word_tokenize(text.lower())
+print("Tokens:",tokens)
+english_stopwords = stopwords.words('english')
+tokens_wo_stopwords = [t for t in tokens if t not in english_stopwords]
+tokens_stopwords = [k for k in tokens if k in english_stopwords]
+print("Text without stopwords:"," ".join(tokens_wo_stopwords))
+print("the stopwords present:"," ".join(tokens_stopwords))

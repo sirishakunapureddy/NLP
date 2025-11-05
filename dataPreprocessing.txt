@@ -1,0 +1,56 @@
+import nltk
+import string
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize, sent_tokenize
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('punkt_tab')
+nltk.download('averaged_perceptron_tagger_eng')
+
+# Explicitly load the tagger - Removed this line
+
+text = """Natural Language Processing (NLP) is a field of Artificial Intelligence
+that focuses on enabling computers to understand and process human language.
+It includes tasks like tokenization, stemming, lemmatization, and POS tagging!"""
+
+print("Original Text:\n", text)
+print("="*80)
+
+sentences = sent_tokenize(text)
+print("Sentence Tokenization:\n", sentences)
+print("="*80)
+
+words = word_tokenize(text)
+print("Word Tokenization:\n", words)
+print("="*80)
+
+words = [word.lower() for word in words]
+print("Lowercasing:\n", words)
+print("="*80)
+
+words = [word for word in words if word.isalpha()]
+print("After Removing Punctuation & Numbers:\n", words)
+print("="*80)
+
+stop_words = set(stopwords.words('english'))
+filtered_words = [word for word in words if word not in stop_words]
+print("After Removing Stopwords:\n", filtered_words)
+print("="*80)
+
+ps = PorterStemmer()
+stemmed_words = [ps.stem(word) for word in filtered_words]
+print("After Stemming:\n", stemmed_words)
+print("="*80)
+
+lemmatizer = WordNetLemmatizer()
+lemmatized_words = [lemmatizer.lemmatize(word) for word in filtered_words]
+print("After Lemmatization:\n", lemmatized_words)
+print("="*80)
+
+pos_tags = nltk.pos_tag(filtered_words)
+print("Part-of-Speech (POS) Tagging:\n", pos_tags)
+print("="*80)

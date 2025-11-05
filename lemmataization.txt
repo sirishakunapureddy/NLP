@@ -1,0 +1,55 @@
+import nltk
+from textblob import Word
+from nltk.stem import WordNetLemmatizer
+import pandas as pd
+import matplotlib.pyplot as plt
+from time import time
+
+# Download required resources
+nltk.download('wordnet')
+nltk.download('punkt')
+nltk.download('omw-1.4')
+
+# Sample sentences
+sentences = [
+    "The striped bats are hanging on their feet for best",
+    "The children are playing with toys",
+    "She is running and was thinking about the results",
+    "The cars are driven on the roads",
+    "He studies hard and is studying now"
+]
+
+# Tokenize all words
+tokens = [w for s in sentences for w in nltk.word_tokenize(s)]
+
+# --- WordNet Lemmatizer ---
+def wordnet_lemmatizer(tokens):
+    return [WordNetLemmatizer().lemmatize(w) for w in tokens]
+
+# --- TextBlob Lemmatizer ---
+def textblob_lemmatizer(tokens):
+    return [Word(w).lemmatize() for w in tokens]
+
+# --- Evaluation Function ---
+def evaluate(name, func):
+    start = time()
+    output = func(tokens)
+    end = time()
+    changed = sum(1 for i, j in zip(tokens, output) if i != j)
+    return [name, round(end - start, 4), round(changed / len(tokens), 4), " ".join(output[:20])]
+
+# Run all methods
+results = [
+    evaluate("WordNet Lemmatizer", wordnet_lemmatizer),
+    evaluate("TextBlob Lemmatizer", textblob_lemmatizer)
+]
+
+# Display as DataFrame
+df = pd.DataFrame(results, columns=["Method", "Execution Time (s)", "Accuracy (Change Ratio)", "Sample Output"])
+print(df)
+
+# Plot chart
+plt.bar(df["Method"], df["Accuracy (Change Ratio)"], color=['skyblue', 'lightgreen'])
+plt.title("Performance of Lemmatization Techniques (Without spaCy)")
+plt.ylabel("Accuracy (Change Ratio)")
+plt.show()
